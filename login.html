@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#0A2A47">
+<title>الدخول إلى مجتمع DeltaX</title>
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="auth.css">
+</head>
+<body>
+<header class="top"><svg viewBox="0 0 400 400" fill="none" aria-hidden="true"><circle cx="200" cy="200" r="165" stroke="#2A5C82" stroke-width="2"/><circle cx="200" cy="200" r="95" stroke="#2A5C82" stroke-width="2"/><circle class="flow" cx="200" cy="200" r="165" stroke="#FBBF24" stroke-width="3.5" stroke-dasharray="8 52"/><path d="M200 200 228.7 37.5M200 200 335.2 105.4M200 200 364.4 214.4M200 200 316.7 316.7M200 200 171.3 362.5M200 200 64.8 294.6M200 200 35 200M200 200 64.8 105.4M200 200 167.5 110.7M200 200 254.5 122.2M200 200 286.1 240.1M200 200 224.6 291.8M200 200 138.9 272.8M200 200 110.7 167.5" stroke="#38BDF8" stroke-opacity=".5" stroke-width="2"/><g fill="#FBBF24"><circle cx="228.7" cy="37.5" r="8"/><circle cx="335.2" cy="105.4" r="8"/><circle cx="364.4" cy="214.4" r="8"/><circle cx="316.7" cy="316.7" r="8"/><circle cx="171.3" cy="362.5" r="8"/><circle cx="64.8" cy="294.6" r="8"/><circle cx="35" cy="200" r="8"/><circle cx="64.8" cy="105.4" r="8"/><circle cx="167.5" cy="110.7" r="6"/><circle cx="254.5" cy="122.2" r="6"/><circle cx="286.1" cy="240.1" r="6"/><circle cx="224.6" cy="291.8" r="6"/><circle cx="138.9" cy="272.8" r="6"/><circle cx="110.7" cy="167.5" r="6"/></g><rect x="150" y="150" width="100" height="100" rx="27" style="fill:#0B3B66" stroke="#38BDF8" stroke-width="4"/><path d="M200 171 228 222H172Z" stroke="#38BDF8" stroke-width="8" stroke-linejoin="round"/><path d="M202 186 194 203H208L200 218" stroke="#FBBF24" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="wm">Delta<span>X</span></div></header>
+<main class="sheet">
+  <h1>الدخول إلى مجتمع المقاولين</h1>
+  <p class="sub">ثلاث خطوات وتعود إلى التطبيق.</p>
+  <ol class="steps" aria-label="خطوات الدخول">
+    <li class="on"><b>1</b>اختر حسابك</li>
+    <li><b>2</b>يظهر لك رمز</li>
+    <li><b>3</b>اكتبه في التطبيق</li>
+  </ol>
+  <div class="box">
+    <div id="btn"></div>
+    <p class="msg" id="msg">اضغط الزر واختر حساب جوجل الذي تريد الدخول به.</p>
+  </div>
+  <form id="f" method="post" action="https://deltax-app.duckdns.org/app/v1/community/google/done" hidden>
+    <input type="hidden" name="state" id="st"><input type="hidden" name="credential" id="cr">
+  </form>
+  <div class="safe"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F6E56" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>صفحة DeltaX الرسمية. نأخذ من جوجل اسمك وبريدك فقط، ولا نصل إلى ملفاتك أو رسائلك.</span></div>
+  <p class="links"><a href="privacy.html">سياسة الخصوصية</a> · <a href="terms.html">الشروط</a> · <a href="./">عن DeltaX</a></p>
+</main>
+<script>
+(function () {
+  // البيانات جاية من خادم DeltaX بعد # (مابتتبعتش لأي سيرفر)، وبنمسحها من شريط العنوان
+  var p = new URLSearchParams(location.hash.slice(1)), s = p.get("s") || "", n = p.get("n") || "", c = p.get("c") || "";
+  if (location.hash) history.replaceState(null, "", location.pathname);
+  var msg = document.getElementById("msg");
+  if (!/^[\w-]{10,64}$/.test(s) || !/^[\w-]{10,64}$/.test(n) || !/^\d+-[a-z0-9]+\.apps\.googleusercontent\.com$/.test(c)) {
+    msg.textContent = "الرابط غير مكتمل. ارجع إلى تطبيق DeltaX واضغط «الدخول بحساب جوجل» مرة أخرى.";
+    return;
+  }
+  window.dxInit = function () {
+    google.accounts.id.initialize({
+      client_id: c, nonce: n, auto_select: false, itp_support: true,
+      callback: function (r) {
+        msg.textContent = "جارٍ التحقق…";
+        document.getElementById("st").value = s;
+        document.getElementById("cr").value = r.credential;
+        document.getElementById("f").submit();
+      }
+    });
+    google.accounts.id.renderButton(document.getElementById("btn"),
+      {type: "standard", size: "large", text: "continue_with", shape: "pill", locale: "ar", width: 280});
+  };
+  var g = document.createElement("script");
+  g.src = "https://accounts.google.com/gsi/client"; g.async = true; g.onload = window.dxInit;
+  g.onerror = function () { msg.textContent = "تعذّر تحميل زر جوجل. تأكد من الاتصال وحاول مرة أخرى."; };
+  document.head.appendChild(g);
+})();
+</script>
+</body>
+</html>
