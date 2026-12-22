@@ -26,3 +26,4 @@ h1{margin:0;font-size:24px;font-weight:800;line-height:1.4}
 .safe svg{flex:none;margin-top:3px}
 .links{margin-top:12px;font-size:13px;text-align:center}.links a{color:#4E677D}
 a:focus-visible,button:focus-visible{outline:3px solid #38BDF8;outline-offset:3px;border-radius:6px}
+.go{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;border-radius:16px;background:#F5B700;color:#0A2A47;font-weight:800;font-size:17px;text-decoration:none}
