@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#0A2A47">
+<title>حذف الحساب: DeltaX</title>
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="auth.css">
+<style>h2{margin:24px 0 0;font-size:18px;font-weight:800}ul.sub{padding-inline-start:20px}.sub a{color:#0B3B66}</style>
+</head>
+<body>
+<header class="top"><svg viewBox="0 0 400 400" fill="none" aria-hidden="true"><circle cx="200" cy="200" r="165" stroke="#2A5C82" stroke-width="2"/><circle cx="200" cy="200" r="95" stroke="#2A5C82" stroke-width="2"/><circle class="flow" cx="200" cy="200" r="165" stroke="#FBBF24" stroke-width="3.5" stroke-dasharray="8 52"/><path d="M200 200 228.7 37.5M200 200 335.2 105.4M200 200 364.4 214.4M200 200 316.7 316.7M200 200 171.3 362.5M200 200 64.8 294.6M200 200 35 200M200 200 64.8 105.4M200 200 167.5 110.7M200 200 254.5 122.2M200 200 286.1 240.1M200 200 224.6 291.8M200 200 138.9 272.8M200 200 110.7 167.5" stroke="#38BDF8" stroke-opacity=".5" stroke-width="2"/><g fill="#FBBF24"><circle cx="228.7" cy="37.5" r="8"/><circle cx="335.2" cy="105.4" r="8"/><circle cx="364.4" cy="214.4" r="8"/><circle cx="316.7" cy="316.7" r="8"/><circle cx="171.3" cy="362.5" r="8"/><circle cx="64.8" cy="294.6" r="8"/><circle cx="35" cy="200" r="8"/><circle cx="64.8" cy="105.4" r="8"/><circle cx="167.5" cy="110.7" r="6"/><circle cx="254.5" cy="122.2" r="6"/><circle cx="286.1" cy="240.1" r="6"/><circle cx="224.6" cy="291.8" r="6"/><circle cx="138.9" cy="272.8" r="6"/><circle cx="110.7" cy="167.5" r="6"/></g><rect x="150" y="150" width="100" height="100" rx="27" style="fill:#0B3B66" stroke="#38BDF8" stroke-width="4"/><path d="M200 171 228 222H172Z" stroke="#38BDF8" stroke-width="8" stroke-linejoin="round"/><path d="M202 186 194 203H208L200 218" stroke="#FBBF24" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="wm">Delta<span>X</span></div></header>
+<main class="sheet">
+  <h1>حذف حسابك في DeltaX</h1>
+  <div id="info">
+    <h2>حساب مجتمع المقاولين</h2>
+    <p class="sub">من التطبيق: افتح المجتمع، اضغط صورتك، ثم «حذف الحساب نهائيًا».</p>
+    <p class="sub">إن لم يكن التطبيق لديك، احذفه من هنا بحساب جوجل نفسه:</p>
+    <a class="go" id="start" style="margin-top:14px" href="https://deltax-app.duckdns.org/app/v1/community/google/delete">متابعة بحساب جوجل</a>
+    <h2>عضو في فريق شركة</h2>
+    <p class="sub">من التطبيق: الإعدادات، ثم الأمان، ثم «حذف حسابي». أو اطلب من مسؤول شركتك إزالتك من الفريق.</p>
+    <h2>مسؤول شركة</h2>
+    <p class="sub">لحذف حسابك أو حساب الشركة وبياناتها، راسلنا من بريدك المسجّل: <a href="mailto:hgco0079@gmail.com?subject=DeltaX" dir="ltr">hgco0079@gmail.com</a>. ننفذ الطلب خلال 30 يومًا.</p>
+    <h2>ما الذي يُحذف؟</h2>
+    <ul class="sub">
+      <li><b>المجتمع:</b> اسمك وبريدك وصورتك ورقمك، ومنشوراتك وردودك ومحادثاتك، عندك وعند الطرف الآخر.</li>
+      <li><b>عضو الفريق:</b> دخولك من كل الأجهزة، وبريد الاسترداد، واسمك في الفريق، وملاحظاتك الشخصية.</li>
+    </ul>
+    <h2>ما الذي يبقى؟</h2>
+    <ul class="sub">
+      <li>أوامر العمل والبرامج وما عدّلته في جدول الشركة: ملك للشركة.</li>
+      <li>النسخ الاحتياطية: تُستبدل تلقائيًا، وتختفي بياناتك منها خلال أسبوعين تقريبًا.</li>
+      <li>بلاغ مفتوح على محادثة: يبقى نصه لدى الإدارة حتى تراجعه، ثم يُمسح.</li>
+      <li>إن كان حسابك موقوفًا: رمز مشفّر يمنع عودته، ليس فيه اسمك ولا بريدك.</li>
+    </ul>
+  </div>
+  <div id="pick" hidden>
+    <p class="sub">اختر حساب جوجل الذي تدخل به إلى المجتمع. لن يُحذف شيء قبل أن تؤكد في الصفحة التالية.</p>
+    <div class="box">
+      <div id="btn"></div>
+      <p class="msg" id="msg">بعد اختيار الحساب تظهر لك صفحة التأكيد.</p>
+    </div>
+    <form id="f" method="post" action="https://deltax-app.duckdns.org/app/v1/community/google/done" hidden>
+      <input type="hidden" name="state" id="st"><input type="hidden" name="credential" id="cr">
+    </form>
+  </div>
+  <p class="links"><a href="privacy.html">سياسة الخصوصية</a> · <a href="terms.html">الشروط</a> · <a href="./">عن DeltaX</a></p>
+</main>
+<script>
+(function () {
+  // بلا بيانات بعد #: صفحة الشرح. ومعها: اختيار حساب جوجل. البيانات لا تُرسل لأي خادم، وتُمسح من شريط العنوان
+  var p = new URLSearchParams(location.hash.slice(1)), s = p.get("s") || "", n = p.get("n") || "", c = p.get("c") || "";
+  if (location.hash) history.replaceState(null, "", location.pathname);
+  var msg = document.getElementById("msg");
+  if (!/^[\w-]{10,64}$/.test(s) || !/^[\w-]{10,64}$/.test(n) || !/^\d+-[a-z0-9]+\.apps\.googleusercontent\.com$/.test(c)) {
+    return;
+  }
+  document.getElementById("info").hidden = true; document.getElementById("pick").hidden = false;
+  window.dxInit = function () {
+    google.accounts.id.initialize({
+      client_id: c, nonce: n, auto_select: false, itp_support: true,
+      callback: function (r) {
+        msg.textContent = "جارٍ التحقق…";
+        document.getElementById("st").value = s;
+        document.getElementById("cr").value = r.credential;
+        document.getElementById("f").submit();
+      }
+    });
+    google.accounts.id.renderButton(document.getElementById("btn"),
+      {type: "standard", size: "large", text: "continue_with", shape: "pill", locale: "ar", width: 280});
+  };
+  var g = document.createElement("script");
+  g.src = "https://accounts.google.com/gsi/client"; g.async = true; g.onload = window.dxInit;
+  g.onerror = function () { msg.textContent = "تعذّر تحميل زر جوجل. تأكد من الاتصال وحاول مرة أخرى."; };
+  document.head.appendChild(g);
+})();
+</script>
+</body>
+</html>
